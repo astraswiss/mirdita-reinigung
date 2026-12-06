@@ -25,6 +25,8 @@ export const BUSINESS = {
   email: "info@mirdita.ch",
   url: "https://mirdita.ch",
   mapsUrl: MAPS_URL,
+  /** Position of Belalpstrasse 2 (WGS84), as shown by Google Maps. */
+  geo: { latitude: 46.32455, longitude: 7.986591 },
   /**
    * Official profiles of the business on other sites (schema.org `sameAs`).
    * Add further listings here (Facebook, Instagram, local.ch …) once known.

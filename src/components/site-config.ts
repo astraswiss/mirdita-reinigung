@@ -249,6 +249,7 @@ export const LOCAL_BUSINESS_JSON_LD = {
   telephone: BUSINESS.phoneE164,
   email: BUSINESS.email,
   address: POSTAL_ADDRESS_JSON_LD,
+  geo: { "@type": "GeoCoordinates", ...BUSINESS.geo },
   hasMap: BUSINESS.mapsUrl,
   sameAs: BUSINESS.sameAs,
   areaServed: AREA_SERVED_JSON_LD,
