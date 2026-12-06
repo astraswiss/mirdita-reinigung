@@ -29,9 +29,15 @@ export const BUSINESS = {
   geo: { latitude: 46.32455, longitude: 7.986591 },
   /**
    * Official profiles of the business on other sites (schema.org `sameAs`).
-   * Add further listings here (Facebook, Instagram, local.ch …) once known.
+   * Only listings that show the current address and phone number.
    */
-  sameAs: [MAPS_URL],
+  sameAs: [
+    MAPS_URL,
+    "https://www.facebook.com/p/Mirdita-reinigung-61553572270422/",
+    "https://www.instagram.com/mirditareinigung/",
+    "https://www.local.ch/de/d/naters/3904/reinigungsfirma/mirdita-reinigung-berisha-mdlk3ltg15jdzzpx7Dznhw",
+    "https://search.ch/tel/naters/belalpstrasse-2/mirdita-reinigung-berisha",
+  ],
 } as const;
 
 /** "Belalpstrasse 2, 3904 Naters" */
