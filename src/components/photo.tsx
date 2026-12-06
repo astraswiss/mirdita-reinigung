@@ -33,6 +33,7 @@ export function Photo({
           width={width}
           height={height}
           sizes={sizes}
+          quality={75}
           priority={priority}
           className={`absolute inset-0 h-full w-full object-cover ${objectPosition}`}
         />
@@ -42,6 +43,7 @@ export function Photo({
           alt={alt}
           fill
           sizes={sizes}
+          quality={75}
           priority={priority}
           className={`object-cover ${objectPosition}`}
         />

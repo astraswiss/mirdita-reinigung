@@ -5,6 +5,7 @@ import { ArrowRight, Star } from "lucide-react";
 import { TrustedBy } from "@/components/trusted-by";
 import { ContactSection } from "@/components/contact-section";
 import { EinsatzgebietSection } from "@/components/einsatzgebiet-section";
+import { LanguageBanner } from "@/components/language-banner";
 import { Photo } from "@/components/photo";
 import { ProcessSteps } from "@/components/process-steps";
 import { Reveal } from "@/components/reveal";
@@ -72,6 +73,8 @@ export function Home({ googleReviews }: { googleReviews: GoogleReviewsData }) {
             <Photo
               src={PHOTO_HERO}
               alt="Mirdita Mitarbeiter reinigt eine Glasfront mit Walliser Bergen im Hintergrund"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              priority
               className="aspect-[4/5] w-full rounded-[28px] shadow-[0_30px_60px_-30px_rgba(0,21,63,0.35)]"
             />
           </div>
@@ -114,6 +117,8 @@ export function Home({ googleReviews }: { googleReviews: GoogleReviewsData }) {
       <ContactSection />
 
       <SiteFooter />
+
+      <LanguageBanner />
     </div>
   );
 }

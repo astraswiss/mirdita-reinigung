@@ -136,6 +136,8 @@ export function FrServicePage({
             <Photo
               src={image}
               alt={imageAlt}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              priority
               className="aspect-[4/5] w-full rounded-[28px] shadow-[0_30px_60px_-30px_rgba(0,21,63,0.35)]"
               objectPosition={imagePosition}
             />

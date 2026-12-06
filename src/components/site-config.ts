@@ -194,28 +194,52 @@ export const WEBSITE_JSON_LD = {
   url: BUSINESS.url,
 };
 
-/** Every place that has its own landing page. */
-export const AREA_SERVED_JSON_LD = [...CITY_LINKS_DE, ...CITY_LINKS_FR].map((c) => ({
+/**
+ * The Oberwallis places we actively serve and keep a landing page for
+ * (SEO-PLAN.md section 2), east to west. Used for the visible service-area
+ * list on /kontakt and for `areaServed` in the structured data.
+ */
+const SERVICE_AREA_PATHS = new Set([
+  "/reinigung-fiesch",
+  "/reinigung-moerel",
+  "/reinigung-naters",
+  "/reinigung-brig-glis",
+  "/reinigung-visp",
+  "/reinigung-stalden",
+  "/reinigung-saas-fee",
+  "/reinigung-zermatt",
+  "/reinigung-raron",
+  "/reinigung-gampel",
+  "/reinigung-leuk",
+]);
+export const SERVICE_AREA_DE: NavLink[] = CITY_LINKS_DE.filter((c) =>
+  SERVICE_AREA_PATHS.has(c.href),
+);
+
+/** `areaServed` of the business: only the Oberwallis places above. */
+export const AREA_SERVED_JSON_LD = SERVICE_AREA_DE.map((c) => ({
   "@type": "City",
   name: c.label,
 }));
 
-/** Business reference used as `provider` in per-page Service schemas. */
-export const PROVIDER_JSON_LD = {
-  "@type": "HousekeepingService",
-  "@id": `${BUSINESS.url}/#business`,
-  name: BUSINESS.name,
-  telephone: BUSINESS.phoneE164,
-  email: BUSINESS.email,
-  url: BUSINESS.url,
-  address: POSTAL_ADDRESS_JSON_LD,
-};
+/** `areaServed` of the region-wide service pages. */
+export const OBERWALLIS_JSON_LD = { "@type": "AdministrativeArea", name: "Oberwallis" };
+
+/** The one `@id` of the business entity, reused by every schema on the site. */
+export const BUSINESS_ID = `${BUSINESS.url}/#business`;
+
+/**
+ * Reference to the business, used as `provider` in per-page Service schemas.
+ * Only the `@id`: the full entity is defined once, in LOCAL_BUSINESS_JSON_LD,
+ * which the root layout renders on every page.
+ */
+export const PROVIDER_JSON_LD = { "@id": BUSINESS_ID };
 
 /** Main business entity. NAP comes from src/config/site.ts only. */
 export const LOCAL_BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "HousekeepingService",
-  "@id": `${BUSINESS.url}/#business`,
+  "@id": BUSINESS_ID,
   name: BUSINESS.name,
   legalName: BUSINESS.legalName,
   // The UID is not a VAT number (that would be "CHE-… MWST"), so taxID, not vatID.
@@ -226,6 +250,7 @@ export const LOCAL_BUSINESS_JSON_LD = {
   email: BUSINESS.email,
   address: POSTAL_ADDRESS_JSON_LD,
   hasMap: BUSINESS.mapsUrl,
+  sameAs: BUSINESS.sameAs,
   areaServed: AREA_SERVED_JSON_LD,
 };
 

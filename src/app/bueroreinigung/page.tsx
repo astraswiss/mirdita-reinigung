@@ -12,6 +12,7 @@ import { PROSE_LINK } from "@/components/service-sections";
 import { ReviewsSection } from "@/components/reviews-section";
 import { PHOTO_BUERO, alternatesFor } from "@/components/site-config";
 import { SiteFooter } from "@/components/site-footer";
+import { ServiceSchema } from "@/components/service-schema";
 import { SiteHeader } from "@/components/site-header";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { cta } from "@/lib/analytics";
@@ -44,6 +45,11 @@ export default async function Page() {
 
   return (
     <div className="min-h-screen bg-brand-light text-brand-deep font-sans antialiased">
+      <ServiceSchema
+        name="Büroreinigung"
+        description={String(metadata.description)}
+        path="/bueroreinigung"
+      />
       <SiteHeader />
 
       {/* Hero */}

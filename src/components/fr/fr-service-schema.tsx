@@ -1,10 +1,9 @@
-import { AREA_SERVED_JSON_LD, PROVIDER_JSON_LD } from "@/components/site-config";
+import { OBERWALLIS_JSON_LD, PROVIDER_JSON_LD } from "@/components/site-config";
 import { BUSINESS } from "@/config/site";
 
 /**
- * Service schema for a French service page. Reuses the real Mirdita NAP and
- * service area — no invented data. Rendered alongside the global LocalBusiness
- * schema that the root layout already injects on every route.
+ * Service schema for a French service page. `provider` points at the global
+ * LocalBusiness entity (by `@id`) that the root layout injects on every route.
  */
 export function FrServiceSchema({
   name,
@@ -23,7 +22,7 @@ export function FrServiceSchema({
     serviceType: name,
     inLanguage: "fr-CH",
     url: `${BUSINESS.url}${path}`,
-    areaServed: AREA_SERVED_JSON_LD,
+    areaServed: OBERWALLIS_JSON_LD,
     provider: PROVIDER_JSON_LD,
   };
 

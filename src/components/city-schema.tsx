@@ -2,9 +2,9 @@ import { PROVIDER_JSON_LD } from "@/components/site-config";
 import { BUSINESS } from "@/config/site";
 
 /**
- * Local Service schema for a city landing page. Uses the real Mirdita NAP and
- * scopes `areaServed` to the specific city — no invented branch locations.
- * Rendered alongside the global LocalBusiness schema from the root layout.
+ * Local Service schema for a city landing page. `areaServed` is scoped to the
+ * specific city — no invented branch locations — and `provider` points at the
+ * global LocalBusiness entity (by `@id`) rendered by the root layout.
  */
 export function CitySchema({
   city,

@@ -41,6 +41,7 @@ export const PAGES: PageEntry[] = [
   { path: "/fr/nettoyage-fin-de-chantier-valais", updatedAt: "2026-10-15" },
   { path: "/fr/conciergerie-valais", updatedAt: "2026-10-08" },
   { path: "/fr/nettoyage-en-profondeur-valais", updatedAt: "2026-07-08" },
+  { path: "/kontakt", updatedAt: "2026-12-06" },
   { path: "/ueber-uns", updatedAt: "2026-10-09" },
   { path: "/fr/a-propos", updatedAt: "2026-10-09" },
   { path: "/impressum", updatedAt: "2026-10-15" },

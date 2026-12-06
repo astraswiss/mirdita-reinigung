@@ -18,6 +18,7 @@ import {
 } from "@/components/service-sections";
 import { alternatesFor } from "@/components/site-config";
 import { SiteFooter } from "@/components/site-footer";
+import { ServiceSchema } from "@/components/service-schema";
 import { SiteHeader } from "@/components/site-header";
 import { GENERIC_PHOTOS } from "@/config/images";
 import { getGoogleReviews } from "@/lib/google-reviews";
@@ -160,6 +161,11 @@ export default async function Page() {
 
   return (
     <div className="min-h-screen bg-brand-light text-brand-deep font-sans antialiased">
+      <ServiceSchema
+        name="Praxisreinigung"
+        description={String(metadata.description)}
+        path="/praxisreinigung"
+      />
       <SiteHeader />
 
       {/* Hero */}

@@ -8,6 +8,7 @@ import { cta, trackLead, type CtaAttributes } from "@/lib/analytics";
 import { Photo } from "@/components/photo";
 import { Reveal } from "@/components/reveal";
 import { PHOTO_PUTZEN, SERVICE_LINKS_DE, SERVICE_LINKS_FR } from "@/components/site-config";
+import { GENERIC_PHOTOS } from "@/config/images";
 import { BUSINESS, FULL_ADDRESS, WHATSAPP_URL } from "@/config/site";
 
 const COPY = {
@@ -32,7 +33,7 @@ const COPY = {
     cardTitle: "Direkt erreichbar",
     cardBody: "Lieber per Telefon oder E-Mail? Kein Problem.",
     address: "Adresse",
-    photoAlt: "Mirdita Detailreinigung",
+    photoAlt: GENERIC_PHOTOS.worktop.alt.de,
     photos: "Bilder (falls vorhanden)",
     photosAdd: "Fotos hinzufügen",
     photosHint: "Bis zu 5 Fotos — hilft uns, schneller eine genaue Offerte zu erstellen.",
@@ -61,7 +62,7 @@ const COPY = {
     cardTitle: "Joignables directement",
     cardBody: "Vous préférez le téléphone ou l’e-mail ? Aucun problème.",
     address: "Adresse",
-    photoAlt: "Nettoyage de détail Mirdita",
+    photoAlt: GENERIC_PHOTOS.worktop.alt.fr,
     photos: "Photos (si disponibles)",
     photosAdd: "Ajouter des photos",
     photosHint: "Jusqu’à 5 photos — cela nous aide à établir plus vite un devis précis.",
@@ -328,6 +329,7 @@ export function ContactSection({
             <Photo
               src={PHOTO_PUTZEN}
               alt={t.photoAlt}
+              sizes="(min-width: 1024px) 34vw, 100vw"
               className="aspect-[4/3] w-full rounded-2xl border border-white/10"
             />
           </div>

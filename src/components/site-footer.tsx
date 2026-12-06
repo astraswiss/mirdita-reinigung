@@ -87,6 +87,7 @@ export function SiteFooter({ lang = "de" }: { lang?: "de" | "fr" }) {
         <FooterCol
           title={t.contactTitle}
           links={[
+            ...(lang === "de" ? [{ label: "Kontakt & Offerte", href: "/kontakt" }] : []),
             {
               label: BUSINESS.phone,
               href: BUSINESS.phoneHref,
