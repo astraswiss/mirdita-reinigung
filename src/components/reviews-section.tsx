@@ -31,9 +31,12 @@ function GoogleLogo({ className = "" }: { className?: string }) {
   );
 }
 
-function ReviewCard({ review }: { review: GoogleReview }) {
+function ReviewCard({ review, duplicate = false }: { review: GoogleReview; duplicate?: boolean }) {
   return (
-    <div className="w-[320px] md:w-[380px] shrink-0 rounded-2xl bg-white border border-brand-deep/5 p-6 flex flex-col">
+    <div
+      aria-hidden={duplicate || undefined}
+      className="w-[320px] md:w-[380px] shrink-0 rounded-2xl bg-white border border-brand-deep/5 p-6 flex flex-col"
+    >
       <div className="flex text-brand-bright mb-3">
         {Array.from({ length: 5 }).map((_, i) => (
           <Star key={i} className="size-3.5 fill-current" />
@@ -119,7 +122,9 @@ function ReviewsMarquee({ reviews }: { reviews: GoogleReview[] }) {
         className="flex w-max cursor-grab touch-pan-y gap-5 px-5 select-none active:cursor-grabbing md:px-10"
       >
         {items.map((r, i) => (
-          <ReviewCard key={`${r.name}-${i}`} review={r} />
+          // The second half only exists for the seamless loop: hide the
+          // duplicates from assistive technology.
+          <ReviewCard key={`${r.name}-${i}`} review={r} duplicate={i >= reviews.length} />
         ))}
       </div>
     </div>

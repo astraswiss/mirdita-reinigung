@@ -198,8 +198,8 @@ function NavDropdown({ item }: { item: NavItem }) {
   );
 }
 
-// Persist an explicit language choice so the homepage auto-redirect never
-// overrides it (and never bounces the user back after they switch).
+// Persist an explicit language choice, so the homepage language banner
+// (<LanguageBanner>) is not shown again after the user has chosen.
 function rememberLang(lang: "de" | "fr") {
   document.cookie = `mirdita_lang=${lang}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
 }

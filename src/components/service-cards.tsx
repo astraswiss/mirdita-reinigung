@@ -102,6 +102,7 @@ export function ServiceCards({
                   <Photo
                     src={s.image}
                     alt={s.imageAlt}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 86vw"
                     objectPosition={s.imagePosition}
                     className="aspect-[16/10] w-full"
                   />
