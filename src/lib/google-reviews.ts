@@ -65,7 +65,7 @@ function abbreviateName(fullName: string): string {
  * being served (e.g. when the daily quota is exhausted) instead of reverting to
  * the static fallback.
  */
-async function fetchLiveReviews(): Promise<GoogleReviewsData> {
+export async function fetchLiveReviews(): Promise<GoogleReviewsData> {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
   const placeId = process.env.GOOGLE_PLACE_ID;
   if (!apiKey || !placeId) {
